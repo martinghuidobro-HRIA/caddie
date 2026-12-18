@@ -1,6 +1,6 @@
 // Todo queda en el teléfono.
-const CLAVES = { ajustes: "golf.ajustes", vuelta: "golf.vuelta", historial: "golf.historial", notas: "golf.notas" };
-const INICIALES = { ajustes: { indice: null, tee: "Azul", palos: {} }, vuelta: null, historial: [], notas: {} };
+const CLAVES = { ajustes: "golf.ajustes", vuelta: "golf.vuelta", historial: "golf.historial", notas: "golf.notas", greens: "golf.greens" };
+const INICIALES = { ajustes: { indice: null, tee: "Azul", palos: {} }, vuelta: null, historial: [], notas: {}, greens: {} };
 
 // Lo que no se puede leer se aparta en vez de perderlo.
 const apartar = (nombre, texto) => localStorage.setItem(`${CLAVES[nombre]}.ilegible.${Date.now()}`, texto);
@@ -9,7 +9,7 @@ export function leer(nombre) {
   const texto = localStorage.getItem(CLAVES[nombre]);
   if (texto === null) return INICIALES[nombre];
   try {
-    return JSON.parse(texto);
+    return JSON.parse(texto) ?? INICIALES[nombre];
   } catch {
     apartar(nombre, texto);
     return INICIALES[nombre];

@@ -1,5 +1,6 @@
-import { avisar, h } from "./dom.js";
+import { avisar, h, opciones } from "./dom.js";
 import { actualizarVuelta, guardar, leer } from "./estado.js";
+import { conGreen, nombresGreen } from "./greens.js";
 import { LARGO_NOTA, palosConDistancia } from "./perfil.js";
 import { golpesEnHoyo, handicapCancha, planHoyo } from "./vuelta.js";
 import { anotar } from "./anotar.js";
@@ -35,6 +36,16 @@ function campoNota(ref) {
     h("textarea", { rows: 3, maxlength: LARGO_NOTA, placeholder: "Ej.: fuera de límites a la derecha", oninput: guardarNota }, leer("notas")[ref] ?? ""));
 }
 
+// Solo en hoyos que alternan dos greens. Recuerda el último elegido.
+function elegirGreen(ref, nombres, elegido, ir) {
+  if (!nombres.length) return null;
+  const cambiar = (nombre) => {
+    guardar("greens", { ...leer("greens"), [ref]: nombre });
+    ir("hoyo");
+  };
+  return opciones("Green en juego", nombres.map((nombre) => [nombre, nombre]), elegido, cambiar);
+}
+
 // Cambios a la vuelta en curso. Si se cerró en otra ventana, avisa y vuelve al inicio sin escribir nada.
 function controles(vuelta, total, ir) {
   const vecino = (paso) => (vuelta.actual + paso + total) % total;
@@ -60,7 +71,8 @@ export function hoyo({ datos, ir, vuelta }) {
   const ajustes = leer("ajustes");
   const recorrido = datos.recorridos.find((r) => r.id === vuelta.recorrido);
   const actual = recorrido.hoyos[vuelta.actual];
-  const mapa = datos.hoyos[actual.ref];
+  const mapa = conGreen(datos.hoyos[actual.ref], leer("greens")[actual.ref]);
+  const nombres = nombresGreen(datos.hoyos[actual.ref]);
   const palos = palosConDistancia(ajustes);
   const anotado = vuelta.hoyos[vuelta.actual];
   const { cambiar, anotarHoyo } = controles(vuelta, recorrido.hoyos.length, ir);
@@ -69,6 +81,7 @@ export function hoyo({ datos, ir, vuelta }) {
 
   const vista = h("div", { class: "pagina hoyo" },
     encabezado(vuelta, recorrido, actual, mapa, ajustes.indice),
+    elegirGreen(actual.ref, nombres, mapa.nombreGreen, ir),
     distancias,
     parrafoPlan(actual.yardas[vuelta.tee], actual.par, palos),
     dibujo.lienzo,

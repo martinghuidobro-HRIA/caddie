@@ -1,6 +1,6 @@
 // Todo se sirve desde el teléfono: en la cancha funciona sin señal.
 // CACHE es la huella de los archivos. La escribe herramientas/version_app.mjs y las pruebas verifican que esté al día.
-const CACHE = "caddie-e713ad06cee0";
+const CACHE = "caddie-0e34beba84f5";
 const ARCHIVOS = [
   "./",
   "index.html",
@@ -16,6 +16,7 @@ const ARCHIVOS = [
   "js/final.js",
   "js/geo.js",
   "js/gps.js",
+  "js/greens.js",
   "js/hoyo.js",
   "js/inicio.js",
   "js/mapa.js",

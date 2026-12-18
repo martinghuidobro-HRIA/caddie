@@ -6,7 +6,6 @@ import { mapaHoyo } from "./mapa.js";
 import { paloSugerido } from "./vuelta.js";
 
 const LEJOS_DEL_HOYO = 900;
-const MAX_OBSTACULOS = 6;
 const REVISAR_CADA = 5000;
 const LADOS = { izq: "izquierda", der: "derecha", cruza: "cruza", detras: "detrás" };
 const TIPOS = { agua: "Agua", bunker: "Bunker", cauce: "Quebrada" };
@@ -24,7 +23,7 @@ function panelDistancias(posicion, green, { texto, alerta, vigente }, palosPract
 }
 
 function listaObstaculos(posicion, mapa) {
-  const lista = obstaculosAdelante(posicion, mapa).slice(0, MAX_OBSTACULOS);
+  const lista = obstaculosAdelante(posicion, mapa);
   if (!lista.length) return h("p", { class: "nota" }, "Sin bunkers ni agua por delante en el mapa.");
   const fila = (o) => h("tr", {}, h("td", {}, `${TIPOS[o.tipo]} ${LADOS[o.lado]}`), h("td", {}, `${Math.round(o.llegar)}`), h("td", {}, `${Math.round(o.pasar)}`));
   return h("table", { class: "obstaculos" },

@@ -44,6 +44,6 @@ export function inicio({ datos, ir, vuelta: enCurso }) {
     h("p", { class: "nota" }, "En práctica sugiere un palo según dónde estás. Si la vuelta cuenta, las reglas no lo permiten y se oculta."),
     h("div", { class: "canchas" }, datos.recorridos.map((recorrido) => botonCancha(recorrido, ajustes, empezar))),
     historial.length > 0 && listaHistorial(historial, recorridoDe, ir),
-    h("footer", {}, "Mapas: ", h("a", { href: "https://www.openstreetmap.org/copyright" }, datos.atribucion), ", licencia ODbL."));
+    h("footer", {}, "Mapas: ", h("a", { href: "https://www.openstreetmap.org/copyright" }, datos.atribucion), ", licencia ODbL. Bunkers del Polo y otras correcciones: trazados sobre imágenes de Esri y Vantor."));
   return { vista };
 }
