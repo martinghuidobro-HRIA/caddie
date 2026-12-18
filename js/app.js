@@ -1,3 +1,4 @@
+import { pantallaAlVolver, recargarAlActualizar, recordarPantalla } from "./actualizacion.js";
 import { avisar, h } from "./dom.js";
 import { leerVuelta } from "./estado.js";
 import { inicio } from "./inicio.js";
@@ -8,6 +9,7 @@ import { ajustes } from "./ajustes.js";
 const PANTALLAS = { inicio, hoyo, final, ajustes };
 const raiz = document.querySelector("#app");
 let alSalir = () => {};
+let pantalla = "inicio";
 
 function ir(datos, nombre, argumento) {
   document.activeElement?.blur?.(); // guarda lo que se estaba escribiendo
@@ -19,6 +21,7 @@ function ir(datos, nombre, argumento) {
   const { vista, cerrar = () => {} } = PANTALLAS[destino](contexto, argumento);
   alSalir();
   alSalir = cerrar;
+  pantalla = destino;
   raiz.replaceChildren(vista);
   window.scrollTo(0, 0);
 }
@@ -40,11 +43,15 @@ function mostrarFalla(mensaje) {
 
 async function arrancar() {
   if ("serviceWorker" in navigator) {
+    recargarAlActualizar(navigator.serviceWorker, () => {
+      recordarPantalla(sessionStorage, pantalla);
+      window.location.reload();
+    });
     navigator.serviceWorker.register("sw.js").catch(() => avisar("Esta vez no quedará disponible sin señal."));
   }
   navigator.storage?.persist?.(); // pide al teléfono no borrar las vueltas
   const datos = await cargarCanchas().catch(mostrarFalla("No se pudieron cargar las canchas. Revisa la conexión y vuelve a abrir la app."));
-  if (datos) ir(datos, "inicio");
+  if (datos) ir(datos, pantallaAlVolver(sessionStorage));
 }
 
 const alFallar = () => avisar("Algo falló. Revisa que lo último haya quedado anotado.");

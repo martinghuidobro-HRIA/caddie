@@ -1,12 +1,13 @@
 // Todo se sirve desde el teléfono: en la cancha funciona sin señal.
 // CACHE es la huella de los archivos. La escribe herramientas/version_app.mjs y las pruebas verifican que esté al día.
-const CACHE = "caddie-0e34beba84f5";
+const CACHE = "caddie-e6cf194b4403";
 const ARCHIVOS = [
   "./",
   "index.html",
   "estilos.css",
   "manifest.webmanifest",
   "datos/canchas.json",
+  "js/actualizacion.js",
   "js/ajustes.js",
   "js/anotar.js",
   "js/app.js",
@@ -21,15 +22,23 @@ const ARCHIVOS = [
   "js/inicio.js",
   "js/mapa.js",
   "js/perfil.js",
+  "js/salida.js",
   "js/vuelta.js",
   "iconos/icono-180.png",
   "iconos/icono-192.png",
   "iconos/icono-512.png",
 ];
 
+// Cada versión baja todo de nuevo, sin el caché del teléfono ni el del servidor, y lo guarda con su nombre de siempre.
+async function bajar(cache, archivo) {
+  const respuesta = await fetch(`${archivo}?v=${CACHE}`, { cache: "reload" });
+  if (!respuesta.ok) throw new Error(`${archivo} respondió ${respuesta.status}`);
+  await cache.put(archivo, respuesta);
+}
+
 self.addEventListener("install", (evento) => {
-  const pedidos = ARCHIVOS.map((archivo) => new Request(archivo, { cache: "reload" }));
-  evento.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(pedidos)).then(() => self.skipWaiting()));
+  const bajarTodo = (cache) => Promise.all(ARCHIVOS.map((archivo) => bajar(cache, archivo)));
+  evento.waitUntil(caches.open(CACHE).then(bajarTodo).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (evento) => {

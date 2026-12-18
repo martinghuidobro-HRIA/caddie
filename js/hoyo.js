@@ -5,6 +5,7 @@ import { LARGO_NOTA, palosConDistancia } from "./perfil.js";
 import { golpesEnHoyo, handicapCancha, planHoyo } from "./vuelta.js";
 import { anotar } from "./anotar.js";
 import { panelGps } from "./distancias.js";
+import { desdeTee } from "./salida.js";
 
 const NUEVES = { N: "Norte", E: "Este", S: "Sur" };
 
@@ -71,7 +72,8 @@ export function hoyo({ datos, ir, vuelta }) {
   const ajustes = leer("ajustes");
   const recorrido = datos.recorridos.find((r) => r.id === vuelta.recorrido);
   const actual = recorrido.hoyos[vuelta.actual];
-  const mapa = conGreen(datos.hoyos[actual.ref], leer("greens")[actual.ref]);
+  const conTee = desdeTee(datos.hoyos[actual.ref], actual.yardas[vuelta.tee]);
+  const mapa = conGreen(conTee, leer("greens")[actual.ref]);
   const nombres = nombresGreen(datos.hoyos[actual.ref]);
   const palos = palosConDistancia(ajustes);
   const anotado = vuelta.hoyos[vuelta.actual];

@@ -6,12 +6,18 @@ const MARGEN_TRAS_GREEN = 15;
 const radianes = (grados) => (grados * Math.PI) / 180;
 
 // Este y norte, en yardas, respecto de un origen cercano.
-const aPlano = (origen) => ([lat, lon]) => [
+export const aPlano = (origen) => ([lat, lon]) => [
   (lon - origen[1]) * METROS_POR_GRADO * Math.cos(radianes(origen[0])) * YARDAS_POR_METRO,
   (lat - origen[0]) * METROS_POR_GRADO * YARDAS_POR_METRO,
 ];
 
 export const distancia = (a, b) => Math.hypot(...aPlano(a)(b));
+
+// Lo inverso de aPlano: de yardas al este y al norte a coordenadas.
+export const desdePlano = (origen) => ([x, y]) => [
+  origen[0] + y / (METROS_POR_GRADO * YARDAS_POR_METRO),
+  origen[1] + x / (METROS_POR_GRADO * Math.cos(radianes(origen[0])) * YARDAS_POR_METRO),
+];
 
 const tramos = (puntos) => puntos.slice(1).map((p, i) => [puntos[i], p]);
 

@@ -12,7 +12,7 @@ const edadEnTexto = (segundos) => (segundos < 90 ? `${segundos} s` : `${Math.rou
 
 // Qué decir de la última posición. Solo es vigente si es reciente, precisa y el GPS no ha fallado.
 export function lectura(ultima, motivo, ahora) {
-  if (!ultima) return { texto: `${motivo} Distancias desde el inicio del hoyo.`, alerta: true, vigente: false };
+  if (!ultima) return { texto: `${motivo} Distancias desde el tee.`, alerta: true, vigente: false };
   const edad = Math.round((ahora - ultima.hora) / 1000);
   if (motivo || edad > LECTURA_ANTIGUA) {
     return { texto: `${motivo ?? "Sin lectura nueva."} Última posición hace ${edadEnTexto(edad)}.`, alerta: true, vigente: false };
